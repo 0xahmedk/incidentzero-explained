@@ -1,0 +1,99 @@
+/* Design tokens.
+   The page is monochrome apart from exactly two accents, because the whole subject is a split:
+   a language model proposes and asserts, while Python and the simulator establish what is true.
+
+   Accent A marks a model claim. Accent B marks an established fact. Both are Okabe-Ito hues
+   (blue and vermillion), which is the standard colourblind-safe pair, but neither meaning is
+   ever carried by colour alone: every use is paired with a shape and a written label, so the
+   page survives greyscale printing. */
+
+:root {
+  color-scheme: light;
+
+  /* Monochrome surfaces */
+  --bg: #fafaf8;
+  --fg: #14161a;
+  --muted: #62676d;
+  --hairline: #ded9d1;
+  --panel: #f2f0ec;
+  --panel-edge: #e3ded5;
+
+  /* Accent A: the model claims or wants this */
+  --accent-a: #0072b2;
+  --accent-a-ink: #005f94;
+  --accent-a-wash: rgba(0, 114, 178, 0.07);
+  --accent-a-wash-strong: rgba(0, 114, 178, 0.14);
+
+  /* Accent B: the controller or the simulator established this */
+  --accent-b: #d55e00;
+  --accent-b-ink: #a84800;
+  --accent-b-wash: rgba(213, 94, 0, 0.07);
+  --accent-b-wash-strong: rgba(213, 94, 0, 0.14);
+
+  /* The green badge on a term's `<>` toggle. This is chrome rather than data: it marks a control
+     you can open, and it never carries meaning that the two accents above are responsible for. */
+  --tag-bg: #e2efe0;
+  --tag-bg-strong: #cbe3c8;
+  --tag-fg: #2f6b3a;
+
+  /* Identifiers, the way an editor renders a slug. */
+  --code-bg: #eae6de;
+
+  --focus: #14161a;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* One size for all running text. The h1 is the only thing on the page that is bigger. */
+  --size-body: 1.1875rem;
+  --size-small: 0.875rem;
+  --size-micro: 0.75rem;
+  --size-h1: clamp(1.75rem, 0.35rem + 6.1vw, 3.4rem);
+
+  --leading-body: 1.75;
+  --leading-tight: 1.2;
+  --tracking-kicker: 0.14em;
+
+  /* Vertical rhythm. Sections breathe, so the page reads as an essay rather than a dashboard. */
+  --space-section: clamp(4.5rem, 3rem + 7vw, 8.5rem);
+  --space-block: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  --space-flow: 1.35em;
+
+  /* Text sits in a centred column. Figures run slightly wider than the text, so the diagrams
+     read as the main event rather than as illustrations to the prose. */
+  --measure: 68ch;
+  --figure: 56rem;
+  --gutter: clamp(1.25rem, 0.75rem + 3vw, 3rem);
+  --radius: 10px;
+
+  --header-height: 3.25rem;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0f1113;
+  --fg: #e9e6e1;
+  --muted: #9aa0a6;
+  --hairline: #292d31;
+  --panel: #171a1d;
+  --panel-edge: #24282c;
+
+  --accent-a: #56b4e9;
+  --accent-a-ink: #7fc7ee;
+  --accent-a-wash: rgba(86, 180, 233, 0.1);
+  --accent-a-wash-strong: rgba(86, 180, 233, 0.18);
+
+  --accent-b: #e0763c;
+  --accent-b-ink: #ec9159;
+  --accent-b-wash: rgba(224, 118, 60, 0.1);
+  --accent-b-wash-strong: rgba(224, 118, 60, 0.18);
+
+  --tag-bg: #1d3226;
+  --tag-bg-strong: #29472f;
+  --tag-fg: #8ed3a0;
+
+  --code-bg: #1d2227;
+
+  --focus: #e9e6e1;
+}

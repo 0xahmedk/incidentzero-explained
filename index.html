@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>The control layer between a model's tool call and a production change</title>
+    <meta
+      name="description"
+      content="An AI agent investigates a production incident, decides what to do and acts. This page is about the code that decides whether any of that is allowed to happen: validation, evidence, versions, approvals and budget, across eight sections and eight hand-built figures."
+    />
+    <meta name="author" content="Ahmed Khan" />
+
+    <!-- The theme is applied before first paint so the page never flashes the wrong colours.
+         Everything downstream reads the value from data-theme, so no component branches on
+         theme in JavaScript. -->
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('incidentzero-theme')
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          document.documentElement.setAttribute('data-theme', theme)
+        } catch (error) {
+          document.documentElement.setAttribute('data-theme', 'light')
+        }
+      })()
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="The control layer between a model's tool call and a production change" />
+    <meta property="og:title" content="The control layer between a model's tool call and a production change" />
+    <meta
+      property="og:description"
+      content="An AI agent can be confidently wrong, the world can change under it, its actions can succeed without fixing anything, and the budget can run out. What the system does about each one."
+    />
+    <!-- Absolute, because crawlers ignore a relative preview image. These must be updated if the
+         page ever moves off the 0xahmedk.github.io/incidentzero-explained path.
+         The card is the PNG rather than the SVG, because most platforms refuse to render an SVG
+         preview. og.svg is the source it was rasterised from; see the project README. -->
+    <meta property="og:url" content="https://0xahmedk.github.io/incidentzero-explained/" />
+    <meta property="og:image" content="https://0xahmedk.github.io/incidentzero-explained/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="The control layer between a model's tool call and a production change: gates, evidence, versions, budget and trace."
+    />
+    <meta property="og:locale" content="en_GB" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The control layer between a model's tool call and a production change" />
+    <meta
+      name="twitter:description"
+      content="What a controller must do when the model is wrong, the world moves, the ticket lies and the budget runs out."
+    />
+    <meta name="twitter:image" content="https://0xahmedk.github.io/incidentzero-explained/og.png" />
+
+    <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

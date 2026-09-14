@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output. The deployed copy lives on the gh-pages branch, never on this one.
+dist/
+dist-ssr/
+
+# Local agent tooling. These are harness files, not part of the page.
+.claude/
+.mcp.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+*.local
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Caches and coverage
+.cache/
+coverage/
+*.tsbuildinfo

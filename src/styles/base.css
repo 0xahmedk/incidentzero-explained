@@ -1,0 +1,217 @@
+/* Reset, typography and layout primitives. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: var(--size-body);
+  font-weight: 400;
+  line-height: var(--leading-body);
+  letter-spacing: 0.002em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+/* The h1 is the only heading on the page that is visible. Everything else runs at body size. */
+h1 {
+  margin: 0;
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: var(--hairline);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* The one text block used by the whole page: a centred column, capped at a comfortable measure. */
+.prose {
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.prose + .prose {
+  margin-top: var(--space-flow);
+}
+
+/* --- Terms ------------------------------------------------------------------------------ */
+/* Domain vocabulary, set in mono at the same size as the text around it. The first time a term
+   appears it carries a green `<>`. Opening it puts the explanation inside those same brackets,
+   on the same green, so the whole thing reads as one <explanation>. Clicking it closes it. */
+
+/* An identifier reads as an identifier: monospace on a grey slug background, the way an editor
+   renders one. */
+.term {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: -0.015em;
+  padding: 0.12em 0.4em;
+  border-radius: 5px;
+  background: var(--code-bg);
+  white-space: nowrap;
+}
+
+/* The term and its control stay together, so the pair never splits across a line. */
+.term-group__toggle {
+  display: inline-block;
+  white-space: nowrap;
+  color: inherit;
+}
+
+/* The collapsed `<>` pill. */
+.term-chip__frame {
+  display: inline-block;
+  margin-inline-start: 0.3em;
+  padding: 0.04em 0.36em;
+  border-radius: 5px;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  line-height: 1.7;
+  vertical-align: 0.1em;
+}
+
+.term-group__toggle:hover .term-chip__frame {
+  background: var(--tag-bg-strong);
+}
+
+/* The open explanation. The brackets are drawn by the element itself, so the green band and the
+   brackets are one inline box: it wraps naturally, and the rounded corners appear only at the
+   real start and end because box-decoration-break defaults to slice. */
+.term-chip__body {
+  display: inline;
+  margin-inline-start: 0.3em;
+  padding-block: 0.1em;
+  border-radius: 5px;
+  background: var(--tag-bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+.term-chip__body:hover {
+  background: var(--tag-bg-strong);
+}
+
+.term-chip__body::before,
+.term-chip__body::after {
+  color: var(--tag-fg);
+  font-family: var(--font-mono);
+}
+
+.term-chip__body::before {
+  content: '<';
+  padding-inline-start: 0.4em;
+}
+
+.term-chip__body::after {
+  content: '>';
+  padding-inline-end: 0.4em;
+}
+
+/* Author styles outrank the browser's own [hidden] rule, so anything that carries its own
+   `display` needs an explicit collapsed state if it is toggled with the hidden attribute. */
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -150%);
+  z-index: 40;
+  padding: 0.75rem 1.25rem;
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-size: var(--size-small);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translate(-50%, 0);
+}
+
+/* Motion is decorative everywhere on this page. Anything animated must also check this in
+   JavaScript, via the usePrefersReducedMotion hook, and render its settled state instead. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

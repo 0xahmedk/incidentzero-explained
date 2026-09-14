@@ -1,0 +1,625 @@
+/* Page chrome and document furniture. */
+
+/* Everything below the header is a centred column, so the page has no left-hand gutter to
+   read from. Individual blocks cap their own width and centre themselves inside this. */
+main {
+  padding-inline: var(--gutter);
+}
+
+/* --- Sticky navigation ------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--header-height);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  max-width: var(--figure);
+}
+
+.site-header__brand {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--size-small);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-header__brand-mark {
+  flex: none;
+}
+
+.site-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.site-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.7rem;
+  border-radius: var(--radius);
+  font-size: var(--size-small);
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav__link:hover {
+  color: var(--fg);
+  background: var(--panel);
+}
+
+.site-nav__link[aria-current='true'] {
+  color: var(--fg);
+  font-weight: 500;
+  background: var(--panel);
+}
+
+.site-nav__index {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--size-micro);
+  color: var(--muted);
+}
+
+.site-nav__link[aria-current='true'] .site-nav__index {
+  color: var(--fg);
+}
+
+.site-header__progress {
+  height: 2px;
+  background: var(--fg);
+  transform-origin: left center;
+  transition: transform 120ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header__progress {
+    transition: none;
+  }
+}
+
+/* --- Theme toggle ------------------------------------------------------------------------ */
+
+/* On phones the toggle leaves the header and floats at the bottom right, where a thumb can
+   reach it. On wider screens it sits in the sticky bar. */
+.theme-slot {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-size: var(--size-small);
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.theme-toggle:hover {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+
+.theme-toggle__icon {
+  flex: none;
+}
+
+@media (max-width: 40rem) {
+  .theme-slot {
+    position: fixed;
+    right: var(--gutter);
+    bottom: var(--gutter);
+    z-index: 35;
+  }
+
+  .theme-toggle {
+    min-height: 3rem;
+    padding: 0 1rem;
+    background: var(--panel);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.13);
+  }
+
+  .site-header__brand-text {
+    display: none;
+  }
+}
+
+/* --- Hero -------------------------------------------------------------------------------- */
+
+.hero {
+  padding-block: clamp(3.5rem, 2rem + 8vw, 7rem) var(--space-block);
+}
+
+/* The title is a question the page spends eight sections answering, so it is allowed to run to
+   three lines rather than being crushed into a two-line slogan. */
+.hero__title {
+  font-size: var(--size-h1);
+  max-width: 26ch;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.hero__standfirst {
+  margin-top: var(--space-flow);
+}
+
+.hero__body {
+  margin-top: var(--space-flow);
+}
+
+.hero__meta {
+  margin-top: var(--space-flow);
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-align: center;
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+
+/* --- Legend ------------------------------------------------------------------------------ */
+
+.legend {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.legend__list {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.legend__row {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr;
+  gap: 0.7rem;
+  align-items: start;
+  text-align: left;
+}
+
+.legend__note {
+  margin-top: 1.15rem;
+  font-size: var(--size-small);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* --- Markers ----------------------------------------------------------------------------- */
+/* Shape carries the meaning when colour is unavailable. A square is a model claim, a circle
+   is an established fact, and both are always accompanied by a written label. */
+
+.mark {
+  flex: none;
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.5em;
+}
+
+.mark--model {
+  background: var(--accent-a);
+  border-radius: 2px;
+}
+
+.mark--fact {
+  background: var(--accent-b);
+  border-radius: 999px;
+}
+
+.mark--inline {
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0 0.15em 0 0;
+  vertical-align: baseline;
+}
+
+/* --- Sections ---------------------------------------------------------------------------- */
+/* Sections carry no visible heading. They are separated by a short rule, and the sticky
+   navigation is what tells the reader where they are. The heading still exists for screen
+   readers and for the anchor targets. */
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section__rule {
+  width: 3rem;
+  height: 1px;
+  background: var(--hairline);
+  margin: 0 auto 2rem;
+}
+
+/* The heading is the section's term, set the same way an identifier is set everywhere else, with
+   its place in the sequence beside it. */
+.section__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0 auto 1.75rem;
+}
+
+.section__index {
+  font-family: var(--font-mono);
+  font-size: var(--size-small);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.section__term {
+  font-family: var(--font-mono);
+  font-size: clamp(1.15rem, 0.95rem + 1.3vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  padding: 0.12em 0.55em;
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--fg);
+}
+
+/* --- Figures ----------------------------------------------------------------------------- */
+
+.figure {
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--figure);
+}
+
+.figure + .figure {
+  margin-top: var(--space-block);
+}
+
+/* The slot a figure occupies within a section, separated from the prose around it. */
+.figure-slot {
+  margin-top: var(--space-block);
+}
+
+.figure__frame {
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* A built figure sits on the page background, so the panels drawn inside it, which use the
+   panel fill, have something to stand out against. */
+.figure__body {
+  padding: clamp(0.9rem, 0.6rem + 1.4vw, 1.6rem);
+}
+
+/* Placeholder state. Every figure slot is drawn at roughly the height the finished figure will
+   occupy, so the rhythm of the document is visible before any of the figures exist. The dashed
+   border marks the slot as unfinished; a built figure gets the solid frame instead. */
+.figure__frame--placeholder {
+  border-style: dashed;
+  border-color: var(--hairline);
+  background: transparent;
+}
+
+.figure__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: clamp(13rem, 34vw, 22rem);
+  padding: 2rem var(--gutter);
+  text-align: center;
+}
+
+.figure__label {
+  font-size: var(--size-micro);
+  font-weight: 600;
+  letter-spacing: var(--tracking-kicker);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.figure__hint {
+  max-width: 36ch;
+  font-size: var(--size-small);
+  line-height: 1.6;
+  color: var(--fg);
+}
+
+.figure__status {
+  font-size: var(--size-micro);
+  color: var(--muted);
+}
+
+.figure__caption {
+  display: block;
+  margin-top: 0.9rem;
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-align: center;
+  font-size: var(--size-small);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.figure__caption-label {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.figure__caption-label::after {
+  content: '.';
+}
+
+.figure__note {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: var(--size-micro);
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* --- Interactive figures ----------------------------------------------------------------- */
+/* Figures are hand-built SVG. They measure their own width and set their viewBox to it, so one
+   SVG unit stays one CSS pixel and the type inside them keeps the size it was designed at. */
+
+.fig__svg {
+  display: block;
+}
+
+.fig__svg text {
+  font-family: var(--font-sans);
+}
+
+/* Sizes here are CSS pixels, which is only true because of the measured viewBox above.
+   The scale is deliberately large: a figure earns its place by being read at a glance, and a
+   diagram whose labels need leaning in has already failed. */
+.fig-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+.fig-mono {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  fill: var(--fg);
+}
+
+.fig-muted {
+  font-size: 14px;
+  fill: var(--muted);
+}
+
+.fig-body {
+  font-size: 15px;
+  fill: var(--fg);
+}
+
+/* The smallest label a figure uses, for glyph captions and arrow annotations. */
+.fig-tiny {
+  font-size: 12px;
+  fill: var(--muted);
+}
+
+/* The name under an icon in a diagram node. */
+.fig-node {
+  font-size: 14px;
+  font-weight: 500;
+  fill: var(--fg);
+}
+
+/* The centre of the orientation diagram is named larger than the things hanging off it. */
+.fig-node--lg {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* The orientation diagram is centred in the same column as every other figure, and the diagram
+   is drawn to fill it, because the whole point of this one is to be looked at. */
+.fig--workflow {
+  max-width: var(--figure);
+  margin-inline: auto;
+}
+
+/* Anything clickable inside a figure: a bigger target than the shape suggests, and a pointer. */
+.fig-hit {
+  cursor: pointer;
+}
+
+.fig-hit:hover rect:first-of-type {
+  stroke: var(--muted);
+}
+
+.fig-hit:focus-visible {
+  outline: none;
+}
+
+.fig-hit:focus-visible rect:first-of-type {
+  stroke: var(--fg);
+  stroke-width: 2;
+}
+
+.fig__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.fig-btn {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-size: var(--size-small);
+  color: var(--fg);
+  background: var(--bg);
+}
+
+.fig-btn:hover {
+  border-color: var(--muted);
+  background: var(--panel);
+}
+
+.fig-btn--primary {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 500;
+}
+
+.fig-btn--primary:hover {
+  background: var(--fg);
+  color: var(--bg);
+  opacity: 0.88;
+}
+
+.fig-btn--quiet {
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.fig-btn--quiet:hover {
+  border-color: var(--hairline);
+  background: transparent;
+  color: var(--fg);
+}
+
+.fig__live {
+  min-height: 1.4em;
+  margin-top: 0.75rem;
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+
+/* --- Footer ------------------------------------------------------------------------------ */
+
+.footer {
+  /* The footer sits outside main, so it has to carry the gutter itself. Without it every line in
+     here runs edge to edge on a phone. */
+  padding: var(--space-block) var(--gutter) calc(var(--space-block) + 3rem);
+  border-top: 1px solid var(--hairline);
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+
+.footer__body {
+  display: grid;
+  gap: 1.5rem;
+  max-width: var(--measure);
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* The sign-off, and the last thing on the page. It is a byline rather than a billboard, so it
+   carries no card, no accent and no more weight than the text above it: the name is set a little
+   larger and everything else is the footer's own small size. */
+.signoff {
+  margin-top: 0.75rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.signoff__avatar {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 0.8rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.signoff__name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.signoff__body {
+  margin-top: 0.45rem;
+  max-width: 52ch;
+  margin-inline: auto;
+  line-height: 1.65;
+}
+
+.signoff__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+  margin-top: 0.85rem;
+}
+
+.signoff__links a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.signoff__links a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* The one place on the page that names where the material came from. */
+.footer__disclaimer {
+  color: var(--fg);
+}
+
+.footer__links a {
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .footer {
+    padding-bottom: calc(var(--space-block) + 4.5rem);
+  }
+
+  .figure__hint {
+    font-size: var(--size-body);
+  }
+}

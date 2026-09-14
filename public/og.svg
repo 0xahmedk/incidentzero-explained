@@ -1,0 +1,31 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1200"
+  height="630"
+  viewBox="0 0 1200 630"
+  role="img"
+  aria-label="The control layer between a model's tool call and a production change: gates, evidence, versions, budget and trace."
+>
+  <rect width="1200" height="630" fill="#fafaf8" />
+
+  <!-- The two markers that carry the whole page: a square for a model claim, a circle for an
+       established fact. -->
+  <rect x="96" y="96" width="34" height="34" rx="5" fill="#0072b2" />
+  <circle cx="205" cy="113" r="17" fill="#d55e00" />
+
+  <g
+    font-family="Poppins, 'Segoe UI', system-ui, -apple-system, sans-serif"
+    font-style="normal"
+    fill="#14161a"
+  >
+    <text x="96" y="248" font-size="34" font-weight="600" letter-spacing="4">AGENTIC AI</text>
+    <text x="96" y="340" font-size="60" font-weight="600">The control layer between</text>
+    <text x="96" y="414" font-size="60" font-weight="600">a model's tool call and a</text>
+    <text x="96" y="488" font-size="60" font-weight="600">production change</text>
+    <text x="96" y="562" font-size="26" font-weight="400" fill="#62676d">
+      Gates, evidence, versions, approvals and budget: what the code decides before anything runs.
+    </text>
+  </g>
+
+  <rect x="96" y="590" width="1008" height="1" fill="#ded9d1" />
+</svg>
