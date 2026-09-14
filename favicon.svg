@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="IncidentZero">
+  <rect width="32" height="32" rx="7" fill="#14161a" />
+  <!-- Square: the model's claims. Circle: what the controller and the simulator establish. -->
+  <rect x="6" y="8" width="9" height="9" rx="1.5" fill="#0072b2" />
+  <circle cx="20.5" cy="20.5" r="5" fill="#d55e00" />
+</svg>
