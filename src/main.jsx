@@ -6,6 +6,9 @@ import './styles/base.css'
 import './styles/components.css'
 
 import App from './App.jsx'
+import { startAnalytics } from './analytics'
+
+startAnalytics('incidentzero-explained')
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
